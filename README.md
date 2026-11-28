@@ -1,17 +1,15 @@
 # MiraWithdraw
 
-## Version-specific downloads
+## Downloads and compatibility
 
-| Paper server | Java | JAR name | Download |
+| Server target | Java | Final JAR name | Download |
 | --- | --- | --- | --- |
-| **1.18.2** | Java 17 | `MiraWithdraw_1.18.2.jar` | [Download 1.18.2 JAR](https://github.com/FiveSOCE/Mira-Withdraw/releases/download/dev-1.18.2/MiraWithdraw_1.18.2.jar) |
-| **1.21.11–26.2** | Java 21 baseline; modern server may require Java 25 | `MiraWithdraw_1.21.11-26.2.jar` | [Download modern JAR](https://github.com/FiveSOCE/Mira-Withdraw/releases/download/compat-modern-1.21.11-26.2/MiraWithdraw_1.21.11-26.2.jar) |
+| **Paper 1.18.2** | 17 | `MiraWithdraw_1.18.2.jar` | [Download 1.18.2 JAR](https://github.com/FiveSOCE/Mira-Withdraw/releases/download/dev-1.18.2/MiraWithdraw_1.18.2.jar) |
+| **Paper 1.21.11–26.2** | Java 21 baseline; Paper 26.2 may require Java 25 | `MiraWithdraw_1.21.11-26.2.jar` | [Download modern JAR](https://github.com/FiveSOCE/Mira-Withdraw/releases/download/compat-modern-1.21.11-26.2/MiraWithdraw_1.21.11-26.2.jar) |
 
-Both named release assets have passed CI and been verified. Intermediate Minecraft 1.19–1.21.10 and full in-game testing remain uncertified.
+Install only one versioned JAR. Release assets are published; complete in-game compatibility is not implied by compilation.
 
 [Legacy source](https://github.com/FiveSOCE/Mira-Withdraw/tree/compat/1.18.2) · [Modern source](https://github.com/FiveSOCE/Mira-Withdraw) · [All releases](https://github.com/FiveSOCE/Mira-Withdraw/releases)
-
-MiraWithdraw converts XP levels and economy balance into authenticated, signed physical vouchers. Right-clicking redeems the stored value; payout is verified before consumption.
 
 ## Dependencies
 
