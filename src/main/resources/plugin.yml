@@ -1,9 +1,10 @@
-name: MiraWithdraw
+name: ValkyriaWithdraw
+provides: [MiraWithdraw]
 version: 0.1.3
-main: com.mira.withdraw.MiraWithdrawPlugin
+main: com.valkyria.withdraw.ValkyriaWithdrawPlugin
 api-version: '1.21'
 authors: [FiveS]
-description: Secure XP and money withdrawal vouchers for the Mira plugin suite.
+description: Secure XP and money withdrawal vouchers for the Valkyria plugin suite.
 softdepend: [Vault]
 commands:
   withdraw:
@@ -17,3 +18,18 @@ permissions:
     default: true
   mirawithdraw.money:
     default: true
+
+  valkyriawithdraw.use:
+    default: false
+    children:
+      mirawithdraw.use: true
+
+  valkyriawithdraw.xp:
+    default: false
+    children:
+      mirawithdraw.xp: true
+
+  valkyriawithdraw.money:
+    default: false
+    children:
+      mirawithdraw.money: true

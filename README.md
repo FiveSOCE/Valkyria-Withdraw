@@ -1,17 +1,17 @@
-# MiraWithdraw
+# ValkyriaWithdraw
 
 ## Downloads and compatibility
 
 | Server target | Java | Final JAR name | Download |
 | --- | --- | --- | --- |
-| **Paper 1.18.2** | 17 | `MiraWithdraw_1.18.2.jar` | [Download 1.18.2 JAR](https://github.com/FiveSOCE/Mira-Withdraw/releases/download/dev-1.18.2/MiraWithdraw_1.18.2.jar) |
-| **Paper 1.21.11–26.2** | Java 21 baseline; Paper 26.2 may require Java 25 | `MiraWithdraw_1.21.11-26.2.jar` | [Download modern JAR](https://github.com/FiveSOCE/Mira-Withdraw/releases/download/compat-modern-1.21.11-26.2/MiraWithdraw_1.21.11-26.2.jar) |
+| **Paper 1.18.2** | 17 | `MiraWithdraw_1.18.2.jar` | [Download 1.18.2 JAR](https://github.com/FiveSOCE/Valkyria-Withdraw/releases/download/dev-1.18.2/MiraWithdraw_1.18.2.jar) |
+| **Paper 1.21.11–26.3** | Java 21 baseline; Paper 26.3 requires Java 25 | `ValkyriaWithdraw_1.21.11-26.3.jar` | [Build status](https://github.com/FiveSOCE/Valkyria-Withdraw/actions) |
 
-**Build status:** Version-specific direct links are provided where published. A GitHub Actions or Releases link means the corresponding versioned JAR has not been verified. Compilation alone does not establish in-game compatibility; intermediate versions 1.19–1.21.10 remain unverified unless specifically documented.
+**Build status:** Modern rebrand CI and release verification pending. In-game migration testing remains outstanding.
 
 **Installation:** Back up plugin data, remove older JAR copies and install only the build matching your server. Never install both builds together.
 
-[Legacy source](https://github.com/FiveSOCE/Mira-Withdraw/tree/compat/1.18.2) · [Modern source](https://github.com/FiveSOCE/Mira-Withdraw) · [All releases](https://github.com/FiveSOCE/Mira-Withdraw/releases)
+[Legacy source](https://github.com/FiveSOCE/Valkyria-Withdraw/tree/compat/1.18.2) · [Modern source](https://github.com/FiveSOCE/Valkyria-Withdraw) · [All releases](https://github.com/FiveSOCE/Valkyria-Withdraw/releases)
 
 ## Dependencies
 
@@ -29,13 +29,13 @@
 
 The nodes `mirawithdraw.use`, `mirawithdraw.xp` and `mirawithdraw.money` default to everyone.
 
-## How MiraWithdraw Works
+## How ValkyriaWithdraw Works
 
 `/withdraw xp <amount|all>` removes whole Minecraft XP levels and creates one custom Experience Bottle pouch containing that value. `/withdraw money <amount|all>` removes money from the player's live Vault balance and creates one custom Gold Ingot money pouch. `all` withdraws the player's entire available balance for the chosen type.
 
 Right-clicking an XP pouch redeems the stored levels instead of throwing the bottle. Right-clicking a money pouch deposits the stored value through Vault and consumes one pouch only after the deposit succeeds. Successful withdrawals and redemptions play a configurable XP-orb pickup sound.
 
-Pouches use signed persistent data. The HMAC signature covers the pouch type and stored value, and MiraWithdraw validates the canonical ItemStack so changes to name, lore, metadata or value invalidate the pouch. A signing secret is generated in `config.yml`; changing it after pouches have been issued will invalidate old pouches.
+Pouches use signed persistent data. The HMAC signature covers the pouch type and stored value, and ValkyriaWithdraw validates the canonical ItemStack so changes to name, lore, metadata or value invalidate the pouch. A signing secret is generated in `config.yml`; changing it after pouches have been issued will invalidate old pouches.
 
 Transaction safety restores XP or refunds money if a newly created pouch cannot be delivered, and money pouches are not consumed until Vault confirms a successful deposit.
 
@@ -57,3 +57,7 @@ Voucher redemption is performed by right-clicking the physical pouch rather than
 | `mirawithdraw.use` | Everyone | Allows use of the `/withdraw` command. |
 | `mirawithdraw.xp` | Everyone | Allows XP-level withdrawals. |
 | `mirawithdraw.money` | Everyone | Allows Vault money withdrawals. |
+
+## Migration compatibility
+
+The original `mirawithdraw` metadata namespace, signing secret and canonical voucher item settings remain intact. Legacy permissions and Java classes are retained; `valkyriawithdraw.*` permission aliases grant the corresponding legacy nodes. Data is copied from `plugins/MiraWithdraw/` without overwriting destination files. Conflicting signing secrets or item settings block startup. Back up both directories before migration.

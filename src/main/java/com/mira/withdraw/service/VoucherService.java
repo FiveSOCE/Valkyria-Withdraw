@@ -34,10 +34,10 @@ public final class VoucherService {
 
     public VoucherService(MiraWithdrawPlugin plugin) {
         this.plugin = plugin;
-        this.typeKey = new NamespacedKey(plugin, "voucher_type");
-        this.xpKey = new NamespacedKey(plugin, "xp_levels");
-        this.moneyKey = new NamespacedKey(plugin, "money_value");
-        this.signatureKey = new NamespacedKey(plugin, "signature");
+        this.typeKey = java.util.Objects.requireNonNull(NamespacedKey.fromString("mirawithdraw:voucher_type"));
+        this.xpKey = java.util.Objects.requireNonNull(NamespacedKey.fromString("mirawithdraw:xp_levels"));
+        this.moneyKey = java.util.Objects.requireNonNull(NamespacedKey.fromString("mirawithdraw:money_value"));
+        this.signatureKey = java.util.Objects.requireNonNull(NamespacedKey.fromString("mirawithdraw:signature"));
         ensureSecret();
     }
 

@@ -14,7 +14,7 @@ import java.text.DecimalFormat;
 import java.text.DecimalFormatSymbols;
 import java.util.Locale;
 
-public final class MiraWithdrawPlugin extends JavaPlugin {
+public class MiraWithdrawPlugin extends JavaPlugin {
     private EconomyService economy;
     private VoucherService vouchers;
     private DecimalFormat moneyFormat;
@@ -36,7 +36,7 @@ public final class MiraWithdrawPlugin extends JavaPlugin {
         var command = getCommand("withdraw");
         if (command != null) command.setExecutor(new WithdrawCommand(this, economy, vouchers));
         getServer().getPluginManager().registerEvents(new VoucherListener(this, economy, vouchers), this);
-        getLogger().info("MiraWithdraw v" + getPluginMeta().getVersion() + " enabled.");
+        getLogger().info("ValkyriaWithdraw v" + getPluginMeta().getVersion() + " enabled.");
     }
 
     public String money(double value) {
@@ -48,7 +48,7 @@ public final class MiraWithdrawPlugin extends JavaPlugin {
     }
 
     public void msg(CommandSender sender, String message) {
-        sender.sendMessage(Text.c(getConfig().getString("messages.prefix", "&5[MiraWithdraw] &r") + message));
+        sender.sendMessage(Text.c(getConfig().getString("messages.prefix", "&5[ValkyriaWithdraw] &r") + message));
     }
 
     public void playPouchSound(Player player) {
